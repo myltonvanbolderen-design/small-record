@@ -262,9 +262,15 @@ export default function SmallRecordPage() {
               />
             </AnimatedSection>
 
-            {/* Three compact past-event cards (most recent first) */}
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
+            {/* Four compact past-event cards (most recent first) */}
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
               {[
+                {
+                  img: '/images/heures-troubles/decks-duo.jpg',
+                  tag: 'Club Night',
+                  title: 'Heures Troubles',
+                  meta: 'Punk Paradise · Paris · Nov 2026',
+                },
                 {
                   img: '/images/panic-room/trio.jpg',
                   tag: 'Club Night',
@@ -291,7 +297,7 @@ export default function SmallRecordPage() {
                       alt={ev.title}
                       fill
                       className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                      sizes="(min-width: 768px) 33vw, 100vw"
+                      sizes="(min-width: 1200px) 566px, (min-width: 768px) 50vw, 100vw"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-noir/90 via-noir/20 to-transparent" />
                     <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5 md:p-6">

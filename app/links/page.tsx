@@ -52,13 +52,13 @@ export default async function LinksPage() {
           </div>
 
           <Link
-            href="/events/#panic-room"
+            href="/events/#heures-troubles"
             className="group relative mt-3 block overflow-hidden"
           >
             <div className="relative h-[88px] w-full overflow-hidden">
               <Image
-                src="/images/panic-room/trio.jpg"
-                alt="Casae, Letche and Lessovik at Panic Room"
+                src="/images/heures-troubles/decks-duo.jpg"
+                alt="Casæ at the decks at Punk Paradise"
                 fill
                 priority
                 className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
@@ -70,10 +70,10 @@ export default async function LinksPage() {
                   Latest · Live
                 </span>
                 <h2 className="font-display text-[1.05rem] font-bold leading-none">
-                  Small Party @ Panic Room
+                  Small Records × Heures Troubles
                 </h2>
                 <p className="font-body text-[0.65rem] text-blanc/55">
-                  Sept 11, 2026 · 711 people
+                  Nov 27, 2026 · Punk Paradise
                 </p>
               </div>
             </div>

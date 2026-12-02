@@ -1,4 +1,4 @@
-export type EventId = 'panic-room' | 'gambetta-club' | 'fete-de-la-musique'
+export type EventId = 'heures-troubles' | 'panic-room' | 'gambetta-club' | 'fete-de-la-musique'
 
 export interface PresenceEvent {
   id: EventId
@@ -14,6 +14,13 @@ export interface PresenceEntry {
 }
 
 export const EVENTS: Record<EventId, PresenceEvent> = {
+  'heures-troubles': {
+    id: 'heures-troubles',
+    name: 'Small Records × Heures Troubles',
+    date: 'Nov 27, 2026',
+    venue: 'Punk Paradise, Paris 11',
+    href: '/events/#heures-troubles',
+  },
   'panic-room': {
     id: 'panic-room',
     name: 'Small Party @ Panic Room',
@@ -38,9 +45,17 @@ export const EVENTS: Record<EventId, PresenceEvent> = {
 }
 
 // To add a new event: add an entry to EVENTS above + an entry at the top of
-// each artist's list below, and add a matching `id` on the target section on /events/.
+// the list of each artist who played, and add a matching `id` on the target section on /events/.
 export const PRESENCE: Record<'casae' | 'letche', PresenceEntry[]> = {
   casae: [
+    {
+      eventId: 'heures-troubles',
+      photo: {
+        src: '/images/heures-troubles/casae-gnome.jpg',
+        alt: 'Casæ holding the Small Records gnome at Punk Paradise',
+        position: 'object-[50%_40%]',
+      },
+    },
     {
       eventId: 'panic-room',
       photo: {

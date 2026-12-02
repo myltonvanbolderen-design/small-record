@@ -18,7 +18,7 @@ export const metadata = pageMetadata({
   title: 'Events',
   ogTitle: 'Events | Small Records',
   description:
-    'Small Records live in Paris: Small Party at Panic Room, Gambetta Club with Early Reflections, Fête de la Musique. Club nights, recaps, videos and booking.',
+    'Small Records live in Paris: Heures Troubles at Punk Paradise, Small Party at Panic Room, Gambetta Club with Early Reflections, Fête de la Musique. Club nights, recaps, videos and booking.',
   path: '/events/',
   image: {
     url: '/og/og-events.jpg',
@@ -27,6 +27,28 @@ export const metadata = pageMetadata({
     alt: 'Letché, Casæ and Lessovik at Panic Room',
   },
 })
+
+const heuresStrip = [
+  { video: { src: '/videos/heures-casae.mp4', poster: '/images/heures-troubles/poster-heures-casae.jpg' }, caption: 'Casæ' },
+  { image: { src: '/images/heures-troubles/casae-gnome.jpg', alt: 'Casæ in sunglasses holding the Small Records gnome' } },
+  { video: { src: '/videos/heures-room.mp4', poster: '/images/heures-troubles/poster-heures-room.jpg' }, caption: 'Under the disco ball' },
+  { image: { src: '/images/heures-troubles/crowd-booth.jpg', alt: 'The crowd laughing in front of the booth, gnome on the table' } },
+]
+
+const heuresPortraits = [
+  { src: '/images/heures-troubles/dj-gnome.jpg', alt: 'DJ mixing next to the gnome at Punk Paradise' },
+  { src: '/images/heures-troubles/dj-duo.jpg', alt: 'Two DJs back to back at Punk Paradise' },
+  { src: '/images/heures-troubles/dj-cap.jpg', alt: 'DJ in a cap leaning over the decks' },
+  { src: '/images/heures-troubles/dj-pattern.jpg', alt: 'DJ in a patterned shirt at the decks', className: 'object-cover object-bottom' },
+]
+
+const heuresStats = [
+  { value: '7h', label: 'Of music' },
+  { value: '2', label: 'Crews' },
+  { value: '4', label: 'Genres' },
+]
+
+const heuresGenres = ['House', 'Techno', 'Trance', 'UK Garage']
 
 const panicSetOrder = [
   { name: 'Lessovik', src: '/videos/panic-lessovik.mp4', poster: '/images/panic-room/poster-panic-lessovik.jpg' },
@@ -145,7 +167,168 @@ export default function EventsPage() {
           speed={25}
         />
 
-        {/* ═══════ 001 · SMALL PARTY × PANIC ROOM ═══════ */}
+        {/* ═══════ 001 · SMALL RECORDS × HEURES TROUBLES ═══════ */}
+        <section id="heures-troubles" className="scroll-mt-20 px-5 py-20 md:px-8 md:py-28">
+          <div className="mx-auto max-w-6xl">
+            <AnimatedSection blur>
+              <SectionHeader
+                kicker="Past · Club Night"
+                title="Heures Troubles"
+                meta="Small Records × Heures Troubles · Punk Paradise · Paris 11 · November 2026"
+                folio="001"
+              />
+            </AnimatedSection>
+
+            <AnimatedSection delay={0.1}>
+              <p className="mb-10 font-display text-[clamp(1.2rem,3vw,1.9rem)] font-bold leading-[1.2] text-blanc/80 md:mb-12">
+                Two crews, one booth.
+                <br />
+                <span className="text-terracotta">All night long.</span>
+              </p>
+            </AnimatedSection>
+
+            {/* Hero (full-bleed square on mobile) */}
+            <MediaTile
+              className="relative -mx-5 aspect-square overflow-hidden md:mx-0 md:aspect-[3/2]"
+              image={{ src: '/images/heures-troubles/decks-duo.jpg', alt: 'Casæ throwing horns next to a DJ at the decks, Punk Paradise', className: 'object-cover object-[70%_center] md:object-center', sizes: '(min-width: 1200px) 1152px, 100vw' }}
+              caption="Behind the decks · Punk Paradise"
+              captionClassName="p-5 md:p-6"
+            />
+
+            {/* Loops + film portraits */}
+            <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+              {heuresStrip.map((tile) =>
+                tile.video ? (
+                  <MediaTile
+                    key={tile.video.src}
+                    className="relative aspect-[9/16] w-full overflow-hidden bg-placeholder"
+                    video={tile.video}
+                    caption={tile.caption}
+                  />
+                ) : (
+                  <MediaTile
+                    key={tile.image!.src}
+                    className="relative aspect-[9/16] w-full overflow-hidden"
+                    image={{ ...tile.image!, sizes: '(min-width: 1200px) 288px, (min-width: 768px) 25vw, 50vw' }}
+                  />
+                ),
+              )}
+            </div>
+
+            {/* Film landscapes — mobile: full, pair */}
+            <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3">
+              <MediaTile
+                className={panicColSpan2}
+                image={{ src: '/images/heures-troubles/b2b-hands.jpg', alt: 'Casæ reaching over the mixer during a back-to-back', sizes: panicSizesWide }}
+              />
+              <MediaTile
+                className={panicSquare}
+                image={{ src: '/images/heures-troubles/decks-closeup.jpg', alt: 'Casæ, hands on the controller', sizes: panicSizesHalf }}
+              />
+              <MediaTile
+                className={panicSquare}
+                image={{ src: '/images/heures-troubles/casae-hype.jpg', alt: 'Casæ dancing behind a DJ at the decks', sizes: panicSizesHalf, className: 'object-cover object-[25%_center] md:object-center' }}
+              />
+            </div>
+
+            {/* Both crews at the decks */}
+            <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+              {heuresPortraits.map((photo) => (
+                <MediaTile
+                  key={photo.src}
+                  className="relative aspect-[3/4] w-full overflow-hidden"
+                  image={{ ...photo, sizes: '(min-width: 1200px) 288px, (min-width: 768px) 25vw, 50vw' }}
+                />
+              ))}
+            </div>
+
+            {/* Black & white — mobile: full, pair */}
+            <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3">
+              <MediaTile
+                className="relative col-span-2 aspect-[4/5] w-full overflow-hidden md:col-span-1 md:aspect-[3/4]"
+                image={{ src: '/images/heures-troubles/bw-hands.jpg', alt: 'Four hands on one controller, black and white', sizes: panicSizesWide }}
+              />
+              <MediaTile
+                className="relative aspect-[3/4] w-full overflow-hidden"
+                image={{ src: '/images/heures-troubles/bw-casae.jpg', alt: 'Casæ smiling at the decks, black and white', sizes: panicSizesHalf }}
+              />
+              <MediaTile
+                className="relative aspect-[3/4] w-full overflow-hidden"
+                image={{ src: '/images/heures-troubles/bw-booth.jpg', alt: 'Casæ and a DJ dancing in the booth, black and white', sizes: panicSizesHalf }}
+              />
+            </div>
+
+            {/* Wide closer — floor */}
+            <MediaTile
+              className="relative -mx-5 mt-3 aspect-[4/3] overflow-hidden md:mx-0 md:aspect-[21/9]"
+              image={{ src: '/images/heures-troubles/floor.jpg', alt: 'Casæ arm out behind the booth, the floor dancing around', className: 'object-cover object-[50%_60%]', sizes: '(min-width: 1200px) 1152px, 100vw' }}
+              caption="No stage, just the floor"
+              captionClassName="p-5 md:p-6"
+            />
+
+            <div className="mt-12 grid grid-cols-3 gap-px border-y border-blanc/10 bg-blanc/10">
+              {heuresStats.map((stat, i) => (
+                <div key={stat.label} className="bg-noir px-4 py-5 md:px-6 md:py-8">
+                  <CountUp
+                    value={stat.value}
+                    delay={i * 0.12}
+                    className={cn(
+                      'block font-display text-[clamp(2.4rem,11vw,4.5rem)] font-bold leading-none md:text-[clamp(2.8rem,5vw,4.5rem)]',
+                      i === 0 ? 'text-terracotta' : 'text-blanc/90',
+                    )}
+                  />
+                  <span className="mt-3 block font-condensed text-[0.65rem] uppercase tracking-[0.3em] text-blanc/55">
+                    {stat.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-16">
+              <AnimatedSection delay={0.1}>
+                <p className="font-body text-[1.05rem] leading-[1.9] text-blanc/55">
+                  Small Records teamed up with Heures Troubles and moved into
+                  Punk Paradise from 11pm to 6am. House, techno, trance and UK
+                  garage, with the decks set right on the floor and the crowd
+                  on every side of them. Casæ held it down for Small Records,
+                  and the gnome made it into half the photos.
+                </p>
+                <p className="mt-6 font-display text-[1.2rem] font-bold leading-[1.4] text-blanc/80">
+                  Thank you Heures Troubles, and everyone who stayed late.
+                </p>
+              </AnimatedSection>
+
+              <AnimatedSection delay={0.2}>
+                <div className="space-y-8">
+                  <div>
+                    <span className="font-condensed text-[0.55rem] uppercase tracking-[0.4em] text-terracotta-light">
+                      Sound
+                    </span>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {heuresGenres.map((genre) => (
+                        <span
+                          key={genre}
+                          className="border border-blanc/15 px-3 py-1.5 font-condensed text-[0.65rem] uppercase tracking-[0.2em] text-blanc/60"
+                        >
+                          {genre}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  <EventFacts
+                    facts={[
+                      { label: 'Venue', lines: ['Punk Paradise', '44 rue de la Folie-Méricourt', 'Paris 11'] },
+                      { label: 'Date', lines: ['Friday', 'November 27, 2026', '23:00 — 06:00'] },
+                    ]}
+                  />
+                </div>
+              </AnimatedSection>
+            </div>
+          </div>
+        </section>
+
+        {/* ═══════ 002 · SMALL PARTY × PANIC ROOM ═══════ */}
+        <HorizontalRule color="bg-blanc/10" />
         <section id="panic-room" className="scroll-mt-20 px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
             <AnimatedSection blur>
@@ -153,7 +336,7 @@ export default function EventsPage() {
                 kicker="Past · Club Night"
                 title="Small Party"
                 meta="Small Records × Panic Room · Paris 11 · September 2026"
-                folio="001"
+                folio="002"
               />
             </AnimatedSection>
 
@@ -285,7 +468,7 @@ export default function EventsPage() {
           </div>
         </section>
 
-        {/* ═══════ 002 · EARLY REFLECTION × GAMBETTA ═══════ */}
+        {/* ═══════ 003 · EARLY REFLECTION × GAMBETTA ═══════ */}
         <HorizontalRule color="bg-blanc/10" />
         <section id="gambetta-club" className="scroll-mt-20 px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
@@ -294,7 +477,7 @@ export default function EventsPage() {
                 kicker="Past · Club Night"
                 title="Gambetta Club"
                 meta="Early Reflections × Small Records · Paris · April 2026"
-                folio="002"
+                folio="003"
               />
             </AnimatedSection>
 
@@ -385,7 +568,7 @@ export default function EventsPage() {
           </div>
         </section>
 
-        {/* ═══════ 003 · FEATURED MIX ═══════ */}
+        {/* ═══════ 004 · FEATURED MIX ═══════ */}
         <HorizontalRule color="bg-blanc/10" />
         <section className="px-5 py-20 md:px-8 md:py-24">
           <AnimatedSection scale>
@@ -394,7 +577,7 @@ export default function EventsPage() {
                 kicker="Featured Mix"
                 title="House Mix · Pool Party"
                 meta="Summer DJ Set · South of France"
-                folio="003"
+                folio="004"
                 className="mb-8 flex items-end justify-between"
                 titleClassName="mt-2 font-display text-[clamp(1.5rem,3vw,2.5rem)] font-bold"
               />
@@ -403,7 +586,7 @@ export default function EventsPage() {
           </AnimatedSection>
         </section>
 
-        {/* ═══════ 004 · FÊTE DE LA MUSIQUE ═══════ */}
+        {/* ═══════ 005 · FÊTE DE LA MUSIQUE ═══════ */}
         <HorizontalRule color="bg-blanc/10" />
         <section id="fete-de-la-musique" className="scroll-mt-20 px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
@@ -412,7 +595,7 @@ export default function EventsPage() {
                 kicker="Past · Festival"
                 title="Fête de la Musique"
                 meta="Sornettes · Paris · June 2025"
-                folio="004"
+                folio="005"
               />
             </AnimatedSection>
 
@@ -450,7 +633,7 @@ export default function EventsPage() {
           </div>
         </section>
 
-        {/* ═══════ 005 · COMING SOON ═══════ */}
+        {/* ═══════ 006 · COMING SOON ═══════ */}
         <section className="relative overflow-hidden py-24 md:py-32">
           <ParallaxImage
             src="/images/duo/img_5597.jpg"
@@ -465,7 +648,7 @@ export default function EventsPage() {
                 <SectionHeader
                   kicker="What's next"
                   title={<>Coming soon<span className="text-terracotta">.</span></>}
-                  folio="005"
+                  folio="006"
                   className="flex items-end justify-between"
                   titleClassName="mt-3 font-display text-[clamp(2.5rem,8vw,6rem)] font-bold leading-[0.9]"
                 />

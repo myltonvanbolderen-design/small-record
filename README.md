@@ -10,10 +10,10 @@ House · Techno · Baile Funk · Afrohouse · Disco · Ambient
 
 | Route | Contenu |
 |---|---|
-| `/` | Cover magazine, manifesto, artistes, dernier live (Small Party @ Panic Room) |
+| `/` | Cover magazine, manifesto, artistes, dernier live (Small Records × Heures Troubles) |
 | `/small-record/` | The Label — histoire, manifesto, events |
 | `/casae/`, `/letche/` | Pages artistes — bio, photos, **Presence** (tous les events joués), mixes SoundCloud, booking |
-| `/events/` | Tous les lives, du plus récent au plus ancien : Panic Room, Gambetta Club, mix YouTube, Fête de la Musique |
+| `/events/` | Tous les lives, du plus récent au plus ancien : Heures Troubles, Panic Room, Gambetta Club, mix YouTube, Fête de la Musique |
 | `/admin/` | Back-office /links (password), `noindex` + `Disallow: /admin` |
 
 ## Back-office

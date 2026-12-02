@@ -2,6 +2,33 @@ export const eventsJsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'MusicEvent',
+    name: 'Small Records × Heures Troubles — Punk Paradise',
+    startDate: '2026-11-27T23:00:00+01:00',
+    endDate: '2026-11-28T06:00:00+01:00',
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    url: 'https://small-records.com/events/',
+    location: {
+      '@type': 'Place',
+      name: 'Punk Paradise',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: '44 rue de la Folie-Méricourt',
+        postalCode: '75011',
+        addressLocality: 'Paris',
+        addressCountry: 'FR',
+      },
+    },
+    performer: [{ '@type': 'Person', name: 'Casæ' }],
+    organizer: [
+      { '@type': 'Organization', name: 'Small Records', url: 'https://small-records.com' },
+      { '@type': 'Organization', name: 'Heures Troubles' },
+    ],
+    image: 'https://small-records.com/images/heures-troubles/decks-duo.jpg',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'MusicEvent',
     name: 'Small Party — Small Records × Panic Room',
     startDate: '2026-09-11T22:00:00+02:00',
     endDate: '2026-09-12T05:00:00+02:00',

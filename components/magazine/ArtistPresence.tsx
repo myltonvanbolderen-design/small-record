@@ -29,7 +29,14 @@ export function ArtistPresence({ artist, name }: ArtistPresenceProps) {
           />
         </AnimatedSection>
 
-        <ul className="grid grid-cols-3 gap-2 md:gap-4">
+        <ul
+          className={cn(
+            'grid',
+            entries.length === 4
+              ? 'grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-4 md:gap-4'
+              : 'grid-cols-3 gap-2 md:gap-4',
+          )}
+        >
           {entries.map(({ eventId, photo }) => {
             const event = EVENTS[eventId]
             return (
@@ -40,7 +47,11 @@ export function ArtistPresence({ artist, name }: ArtistPresenceProps) {
                       src={photo.src}
                       alt={photo.alt}
                       fill
-                      sizes="(min-width: 896px) 280px, 33vw"
+                      sizes={
+                        entries.length === 4
+                          ? '(min-width: 896px) 212px, (min-width: 768px) 25vw, 50vw'
+                          : '(min-width: 896px) 280px, 33vw'
+                      }
                       className={cn(
                         'object-cover transition-transform duration-700 group-hover:scale-[1.03]',
                         photo.position ?? 'object-center',

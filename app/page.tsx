@@ -214,39 +214,39 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ═══════ LATEST LIVE - Panic Room ═══════ */}
+        {/* ═══════ LATEST LIVE - Heures Troubles ═══════ */}
         <HorizontalRule color="bg-blanc/10" />
         <section className="px-5 py-20 md:px-8 md:py-28">
           <div className="mx-auto max-w-6xl">
             <AnimatedSection blur>
               <SectionHeader
                 kicker="Latest · Live"
-                title="Small Party @ Panic Room"
-                meta="Paris 11 · September 11, 2026"
+                title="Small Records × Heures Troubles"
+                meta="Punk Paradise · Paris 11 · November 27, 2026"
                 className="mb-10 flex items-end justify-between md:mb-12"
               />
             </AnimatedSection>
             {/* photo: NOT wrapped in AnimatedSection */}
             <div className="relative -mx-5 aspect-square overflow-hidden md:mx-0 md:aspect-[3/2]">
               <Image
-                src="/images/panic-room/trio.jpg"
-                alt="Letché, Casæ and Lessovik behind the decks at Panic Room"
+                src="/images/heures-troubles/decks-duo.jpg"
+                alt="Casæ throwing horns next to a DJ at the decks, Punk Paradise"
                 fill
-                className="object-cover object-[40%_center] md:object-center"
+                className="object-cover object-[70%_center] md:object-center"
                 sizes="(min-width: 1200px) 1152px, 100vw"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-noir/90 to-transparent p-5 md:p-6">
                 <span className="font-condensed text-[0.55rem] uppercase tracking-[0.3em] text-terracotta-light">
-                  Behind the decks · around 1am
+                  Behind the decks · all night long
                 </span>
               </div>
             </div>
             {/* numbers band — same style as /events, 3 cells */}
             <div className="mt-12 grid grid-cols-3 gap-px border-y border-blanc/10 bg-blanc/10">
               {[
-                { value: '711', label: 'People' },
                 { value: '7h', label: 'Of music' },
-                { value: '4', label: 'DJs' },
+                { value: '2', label: 'Crews' },
+                { value: '4', label: 'Genres' },
               ].map((stat, i) => (
                 <div key={stat.label} className="bg-noir px-4 py-5 md:px-6 md:py-8">
                   <CountUp
