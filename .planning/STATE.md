@@ -12,7 +12,7 @@ See: .planning/PROJECT.md (updated 2026-09-21)
 Phase: 1 of 3 (Panic Room recap)
 Plan: 0 of 1
 Status: Ready to plan
-Last activity: 2026-12-02 - Page artiste Lessovik ajoutée
+Last activity: 2026-12-02 - Menu Crew déroulant + SoundCloud Lessovik
 
 Progress: ░░░░░░░░░░ 0%
 
@@ -67,6 +67,7 @@ None yet.
 | 260929-i2m | Back-office /links 2/2 : page /admin (mot de passe, éditeur, publier, deeplinks auto) | 2026-09-29 | 8714304 | [260929-i2m-backoffice-links-partie-2-page-admin](./quick/260929-i2m-backoffice-links-partie-2-page-admin/) |
 | 261202-d4o | Event Small Records × Heures Troubles (Punk Paradise, 27.11.26) | 2026-12-02 | e79e46e | [261202-d4o-event-small-records-x-heures-troubles](./quick/261202-d4o-event-small-records-x-heures-troubles/) |
 | 261202-t2f | Page artiste Lessovik | 2026-12-02 | f9db50c | [261202-t2f-page-artiste-lessovik](./quick/261202-t2f-page-artiste-lessovik/) |
+| fast | Menu Crew déroulant + SoundCloud Lessovik | 2026-12-02 | a974fb0 | — |
 
 ## Session Continuity
 
