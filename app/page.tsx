@@ -231,7 +231,7 @@ export default function HomePage() {
                       Lessovik
                     </h3>
                     <p className="mt-3 font-body text-[0.95rem] text-blanc/70">
-                      House · Vinyl · CDJ
+                      House · Trance · Vinyl
                     </p>
                   </div>
                 </div>

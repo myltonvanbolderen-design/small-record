@@ -461,7 +461,7 @@ export default function SmallRecordPage() {
                         Lessovik
                       </p>
                       <p className="mt-2 font-body text-[0.85rem] text-blanc/70">
-                        House · Vinyl · CDJ
+                        House · Trance · Vinyl
                       </p>
                     </div>
                   </div>

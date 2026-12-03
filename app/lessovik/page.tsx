@@ -14,7 +14,7 @@ export const metadata = pageMetadata({
   title: 'Lessovik',
   ogTitle: 'Lessovik | Small Records',
   description:
-    'Lessovik, DJ with Small Records in Paris. House on vinyl and CDJs, from opening sets to back-to-backs with Casae and Letche. Photos, live dates and booking.',
+    'Lessovik, DJ with Small Records in Paris. A passion for mixing on vinyl and progressive drops, between house and trance. Mixes, photos, live dates and booking.',
   path: '/lessovik/',
   image: {
     url: '/og/og-lessovik.jpg',
@@ -56,7 +56,7 @@ export default function LessovikPage() {
               </AnimatedSection>
               <AnimatedSection delay={0.3} blur>
                 <div className="mt-8 flex flex-wrap gap-3 md:mt-12">
-                  {['House', 'Vinyl', 'CDJ', 'B2B'].map((tag) => (
+                  {['House', 'Trance', 'Vinyl', 'Progressive'].map((tag) => (
                     <span
                       key={tag}
                       className="border border-blanc/20 px-4 py-2 font-condensed text-[0.65rem] uppercase tracking-[0.2em] text-blanc/60"
@@ -70,7 +70,7 @@ export default function LessovikPage() {
           </div>
         </section>
 
-        <Marquee items={['House', 'Vinyl', 'CDJ', 'Opening Sets', 'B2B', 'Paris']} speed={20} />
+        <Marquee items={['House', 'Trance', 'Vinyl', 'Progressive Drops', 'Long Blends', 'Paris']} speed={20} />
 
         {/* ═══════ BIO ═══════ */}
         <section className="px-5 py-20 md:px-8 md:py-28">
@@ -84,14 +84,14 @@ export default function LessovikPage() {
             <AnimatedSection delay={0.1}>
               <div className="mt-10 grid gap-8 md:grid-cols-2 md:gap-12">
                 <p className="drop-cap font-body text-[1.1rem] leading-[2] text-blanc/65">
-                  Lessovik plays house, on vinyl and on CDJs. When Small Records
-                  threw its first Small Party at Panic Room, the night started
-                  here: a vinyl opening set, in the basement, under a
-                  ceiling of red lights.
+                  Lessovik has a passion for mixing on vinyl: choosing the
+                  record, setting the needle, riding the pitch by hand until two
+                  tracks move as one.
                 </p>
                 <p className="font-body text-[1.1rem] leading-[2] text-blanc/65">
-                  Next came a back to back with Casæ and Letché. Opening a night
-                  or sharing the booth, the idea is the same: keep the groove going and pass it on.
+                  The sound lives between house and trance. Long blends, layers
+                  that build one by one, and progressive drops that take their
+                  time before they land.
                 </p>
               </div>
             </AnimatedSection>
