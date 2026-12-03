@@ -36,7 +36,7 @@ const heuresStrip = [
 ]
 
 const heuresPortraits = [
-  { src: '/images/heures-troubles/dj-gnome.jpg', alt: 'DJ mixing next to the gnome at Punk Paradise' },
+  { src: '/images/heures-troubles/dj-gnome.jpg', alt: 'Lessovik mixing next to the gnome at Punk Paradise' },
   { src: '/images/heures-troubles/dj-duo.jpg', alt: 'Two DJs back to back at Punk Paradise' },
   { src: '/images/heures-troubles/dj-cap.jpg', alt: 'DJ in a cap leaning over the decks' },
   { src: '/images/heures-troubles/dj-pattern.jpg', alt: 'DJ in a patterned shirt at the decks', className: 'object-cover object-bottom' },
@@ -81,7 +81,7 @@ const panicStats = [
 
 const panicTimeTable = [
   { name: 'Lessovik', genre: 'House · Vinyl / CDJ' },
-  { name: 'Letché b2b Casæ', genre: 'Tech House' },
+  { name: 'Casæ b2b Letché b2b Lessovik', genre: 'Tech House' },
   { name: 'Casæ', genre: 'UK Garage · Techno' },
   { name: 'Momal', genre: 'Trance' },
   { name: 'Letché', genre: 'Latin Tech · Bounce' },
@@ -420,8 +420,8 @@ export default function EventsPage() {
                   Our first night under our own name. Panic Room opened its
                   basement to Small Party: free entry, 10pm to 5am, five sets
                   back to back. From Lessovik&apos;s vinyl house opening to
-                  Letché&apos;s latin-tech closing, through a Letché × Casæ
-                  tech-house B2B, Casæ&apos;s UK garage into techno and
+                  Letché&apos;s latin-tech closing, through a Casæ × Letché ×
+                  Lessovik tech-house B2B, Casæ&apos;s UK garage into techno and
                   Momal&apos;s trance, the room never emptied.
                 </p>
                 <p className="mt-6 font-display text-[1.2rem] font-bold leading-[1.4] text-blanc/80">

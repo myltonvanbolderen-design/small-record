@@ -19,7 +19,10 @@ export const eventsJsonLd = [
         addressCountry: 'FR',
       },
     },
-    performer: [{ '@type': 'Person', name: 'Casæ' }],
+    performer: [
+      { '@type': 'Person', name: 'Casæ' },
+      { '@type': 'Person', name: 'Lessovik' },
+    ],
     organizer: [
       { '@type': 'Organization', name: 'Small Records', url: 'https://small-records.com' },
       { '@type': 'Organization', name: 'Heures Troubles' },

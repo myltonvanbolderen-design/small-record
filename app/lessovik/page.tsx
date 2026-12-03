@@ -88,8 +88,8 @@ export default function LessovikPage() {
                   ceiling of red lights.
                 </p>
                 <p className="font-body text-[1.1rem] leading-[2] text-blanc/65">
-                  Next came a back to back with Casæ and Letché. Opening a night or sharing the booth, the idea is the
-                  same: keep the groove going and pass it on.
+                  Next came a back to back with Casæ and Letché. Opening a night
+                  or sharing the booth, the idea is the same: keep the groove going and pass it on.
                 </p>
               </div>
             </AnimatedSection>
