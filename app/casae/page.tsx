@@ -43,7 +43,7 @@ export default function CasaePage() {
           <div className="relative z-10 flex min-h-[100svh] flex-col justify-between px-5 pb-10 pt-20 md:px-8">
             <AnimatedSection delay={0.2} direction="none" blur>
               <p className="font-condensed text-[0.55rem] uppercase tracking-[0.5em] text-blanc/55">
-                Artist Profile · 03
+                Artist Profile · 01
               </p>
             </AnimatedSection>
 

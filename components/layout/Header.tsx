@@ -6,18 +6,34 @@ import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'motion/react'
 import { cn, isChromelessRoute } from '@/lib/utils'
 
-const navItems = [
-  { href: '/', label: 'Home', num: '01' },
-  { href: '/small-record', label: 'The Label', num: '02' },
-  { href: '/casae', label: 'Casae', num: '03' },
-  { href: '/letche', label: 'Letche', num: '04' },
-  { href: '/lessovik', label: 'Lessovik', num: '05' },
-  { href: '/events', label: 'Events', num: '06' },
+type NavItem =
+  | { num: string; label: string; href: string }
+  | { num: string; label: string; children: { href: string; label: string }[] }
+
+const navItems: NavItem[] = [
+  { num: '01', label: 'Home', href: '/' },
+  { num: '02', label: 'The Label', href: '/small-record' },
+  {
+    num: '03',
+    label: 'Crew',
+    children: [
+      { href: '/casae', label: 'Casae' },
+      { href: '/letche', label: 'Letche' },
+      { href: '/lessovik', label: 'Lessovik' },
+    ],
+  },
+  { num: '04', label: 'Events', href: '/events' },
 ]
+
+const itemClass = 'group flex items-baseline gap-4 py-3 transition-colors'
+const numClass = 'font-condensed text-[0.7rem] tracking-[0.2em] text-terracotta-light'
+const labelClass =
+  'font-display text-[clamp(1.8rem,min(6vw,7svh),4.5rem)] font-bold leading-none tracking-tight'
 
 export function Header() {
   const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [crewOpen, setCrewOpen] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLElement>(null)
   const wasOpen = useRef(false)
@@ -52,6 +68,17 @@ export function Header() {
 
   if (isChromelessRoute(pathname)) return null
 
+  const isCurrent = (href: string) => pathname === href || pathname === href + '/'
+  const onCrewPage = navItems.some(
+    (item) => 'children' in item && item.children.some((child) => isCurrent(child.href))
+  )
+
+  const toggleMenu = () => {
+    // Artist pages open with the crew list unfolded, the others with it closed
+    if (!menuOpen) setCrewOpen(onCrewPage)
+    setMenuOpen(!menuOpen)
+  }
+
   return (
     <>
       {/* Masthead - thin magazine bar */}
@@ -81,7 +108,7 @@ export function Header() {
           <button
             ref={toggleRef}
             type="button"
-            onClick={() => setMenuOpen(!menuOpen)}
+            onClick={toggleMenu}
             className="relative z-50 font-condensed text-[0.7rem] uppercase tracking-[0.25em] text-blanc/70 transition-colors hover:text-blanc"
             aria-expanded={menuOpen}
             aria-controls="site-menu"
@@ -100,44 +127,93 @@ export function Header() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4 }}
             id="site-menu"
-            className="fixed inset-0 z-40 flex items-center justify-center bg-noir/98 backdrop-blur-md"
+            className="fixed inset-0 z-40 flex overflow-y-auto bg-noir/98 backdrop-blur-md"
             onClick={() => setMenuOpen(false)}
           >
-            <nav ref={menuRef} aria-label="Main" className="flex flex-col items-center gap-2" onClick={(e) => e.stopPropagation()}>
+            <nav ref={menuRef} aria-label="Main" className="m-auto flex flex-col items-center gap-2 py-4" onClick={(e) => e.stopPropagation()}>
               {/* Sommaire title */}
               <span className="mb-8 font-condensed text-[0.6rem] uppercase tracking-[0.4em] text-terracotta-light">
                 Sommaire
               </span>
 
-              {navItems.map((item, i) => {
-                const isActive = pathname === item.href || pathname === item.href + '/'
-                return (
-                  <motion.div
-                    key={item.href}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.1 + i * 0.05, duration: 0.4 }}
-                  >
+              {navItems.map((item, i) => (
+                <motion.div
+                  key={item.num}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.1 + i * 0.05, duration: 0.4 }}
+                  className="flex flex-col items-center"
+                >
+                  {'children' in item ? (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => setCrewOpen(!crewOpen)}
+                        aria-expanded={crewOpen}
+                        aria-controls="crew-menu"
+                        className={cn(
+                          itemClass,
+                          crewOpen || onCrewPage ? 'text-blanc' : 'text-blanc/40 hover:text-blanc'
+                        )}
+                      >
+                        <span className={numClass}>{item.num}</span>
+                        <span className={labelClass}>{item.label}</span>
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            'self-center font-body text-[1.6rem] font-light leading-none text-terracotta-light transition-transform duration-300 md:text-[2rem]',
+                            crewOpen && 'rotate-45'
+                          )}
+                        >
+                          +
+                        </span>
+                      </button>
+                      <div id="crew-menu">
+                        <AnimatePresence initial={false}>
+                          {crewOpen && (
+                            <motion.ul
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: 'auto', opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.3, ease: 'easeOut' }}
+                              className="flex flex-col items-center overflow-hidden"
+                            >
+                              {item.children.map((child) => (
+                                <li key={child.href}>
+                                  <Link
+                                    href={child.href}
+                                    onClick={() => setMenuOpen(false)}
+                                    aria-current={isCurrent(child.href) ? 'page' : undefined}
+                                    className={cn(
+                                      'block px-4 py-2.5 font-display text-[clamp(1.25rem,min(3.2vw,4svh),2.2rem)] font-bold leading-none transition-colors',
+                                      isCurrent(child.href) ? 'text-blanc' : 'text-blanc/55 hover:text-blanc'
+                                    )}
+                                  >
+                                    {child.label}
+                                  </Link>
+                                </li>
+                              ))}
+                            </motion.ul>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    </>
+                  ) : (
                     <Link
                       href={item.href}
                       onClick={() => setMenuOpen(false)}
+                      aria-current={isCurrent(item.href) ? 'page' : undefined}
                       className={cn(
-                        'group flex items-baseline gap-4 py-3 transition-colors',
-                        isActive
-                          ? 'text-blanc'
-                          : 'text-blanc/40 hover:text-blanc'
+                        itemClass,
+                        isCurrent(item.href) ? 'text-blanc' : 'text-blanc/40 hover:text-blanc'
                       )}
                     >
-                      <span className="font-condensed text-[0.7rem] tracking-[0.2em] text-terracotta-light">
-                        {item.num}
-                      </span>
-                      <span className="font-display text-[clamp(1.8rem,min(6vw,7svh),4.5rem)] font-bold leading-none tracking-tight">
-                        {item.label}
-                      </span>
+                      <span className={numClass}>{item.num}</span>
+                      <span className={labelClass}>{item.label}</span>
                     </Link>
-                  </motion.div>
-                )
-              })}
+                  )}
+                </motion.div>
+              ))}
 
               {/* Social strip at bottom */}
               <motion.div

@@ -44,7 +44,7 @@ export default function LetchePage() {
             <div>
               <AnimatedSection delay={0.2} direction="none" blur>
                 <p className="font-condensed text-[0.55rem] uppercase tracking-[0.5em] text-blanc/55">
-                  Artist Profile · 04
+                  Artist Profile · 02
                 </p>
               </AnimatedSection>
               <AnimatedSection duration={1} scale>

@@ -5,6 +5,8 @@ import { HorizontalRule } from '@/components/animation/HorizontalRule'
 import { PageTransition } from '@/components/animation/PageTransition'
 import { Marquee } from '@/components/magazine/Marquee'
 import { MediaTile } from '@/components/magazine/MediaTile'
+import { SoundCloudEmbed } from '@/components/magazine/SoundCloudEmbed'
+import { SectionHeader } from '@/components/magazine/SectionHeader'
 import { ArtistPresence } from '@/components/magazine/ArtistPresence'
 import { pageMetadata } from '@/lib/seo'
 
@@ -42,7 +44,7 @@ export default function LessovikPage() {
           <div className="relative z-10 flex min-h-[100svh] flex-col justify-between px-5 pb-10 pt-20 md:px-8">
             <AnimatedSection delay={0.2} direction="none" blur>
               <p className="font-condensed text-[0.55rem] uppercase tracking-[0.5em] text-blanc/70">
-                Artist Profile · 05
+                Artist Profile · 03
               </p>
             </AnimatedSection>
 
@@ -150,6 +152,22 @@ export default function LessovikPage() {
           </div>
         </section>
 
+        {/* ═══════ SOUNDCLOUD ═══════ */}
+        <section className="px-5 py-20 md:px-8">
+          <AnimatedSection>
+            <div className="mx-auto max-w-4xl">
+              <SectionHeader
+                kicker="Listen"
+                title="Selected Mixes"
+                folio="007"
+                className="mb-8 flex items-end justify-between"
+                titleClassName="mt-2 font-display text-section font-bold"
+              />
+              <SoundCloudEmbed url="https://soundcloud.com/lucas-blonde-189259613" height={360} title="Lessovik on SoundCloud" />
+            </div>
+          </AnimatedSection>
+        </section>
+
         {/* ═══════ BOOKING ═══════ */}
         <HorizontalRule color="bg-blanc/10" />
         <AnimatedSection>
@@ -164,14 +182,24 @@ export default function LessovikPage() {
               >
                 contact@small-records.com
               </a>
-              <a
-                href="https://www.instagram.com/smallmusics"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-condensed text-[0.65rem] uppercase tracking-[0.3em] text-blanc/55 transition-colors hover:text-terracotta"
-              >
-                Instagram
-              </a>
+              <div className="flex gap-8">
+                <a
+                  href="https://www.instagram.com/smallmusics"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-condensed text-[0.65rem] uppercase tracking-[0.3em] text-blanc/55 transition-colors hover:text-terracotta"
+                >
+                  Instagram
+                </a>
+                <a
+                  href="https://soundcloud.com/lucas-blonde-189259613"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-condensed text-[0.65rem] uppercase tracking-[0.3em] text-blanc/55 transition-colors hover:text-terracotta"
+                >
+                  SoundCloud
+                </a>
+              </div>
             </div>
           </section>
         </AnimatedSection>

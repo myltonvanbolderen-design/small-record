@@ -74,6 +74,7 @@ export default function RootLayout({
                   '@type': 'Person',
                   name: 'Lessovik',
                   url: 'https://small-records.com/lessovik/',
+                  sameAs: ['https://soundcloud.com/lucas-blonde-189259613'],
                 },
               ],
               sameAs: [
