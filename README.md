@@ -12,7 +12,7 @@ House · Techno · Baile Funk · Afrohouse · Disco · Ambient
 |---|---|
 | `/` | Cover magazine, manifesto, artistes, dernier live (Small Records × Heures Troubles) |
 | `/small-record/` | The Label — histoire, manifesto, events |
-| `/casae/`, `/letche/` | Pages artistes — bio, photos, **Presence** (tous les events joués), mixes SoundCloud, booking |
+| `/casae/`, `/letche/`, `/lessovik/` | Pages artistes — bio, photos, **Presence** (tous les events joués), mixes SoundCloud, booking |
 | `/events/` | Tous les lives, du plus récent au plus ancien : Heures Troubles, Panic Room, Gambetta Club, mix YouTube, Fête de la Musique |
 | `/admin/` | Back-office /links (password), `noindex` + `Disallow: /admin` |
 
@@ -71,7 +71,7 @@ Le push sur GitHub ne déclenche pas de déploiement : la prod passe par le CLI 
 ## Structure
 
 ```
-app/            pages (home, small-record, casae, letche, events), sitemap, robots
+app/            pages (home, small-record, casae, letche, lessovik, events), sitemap, robots
 components/
   animation/    AnimatedSection, ParallaxImage, ParallaxTitle, ParallaxLayer, ScrollFadeOut, CountUp…
   layout/       Header (menu), Footer (nav), ScrollToTop

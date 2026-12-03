@@ -53,6 +53,12 @@ export function Footer() {
               Letche
             </Link>
             <Link
+              href="/lessovik/"
+              className="font-condensed text-[0.6rem] uppercase tracking-[0.3em] text-blanc/50 transition-colors hover:text-terracotta"
+            >
+              Lessovik
+            </Link>
+            <Link
               href="/events/"
               className="font-condensed text-[0.6rem] uppercase tracking-[0.3em] text-blanc/50 transition-colors hover:text-terracotta"
             >

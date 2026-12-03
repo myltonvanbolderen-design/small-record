@@ -9,6 +9,7 @@ const ROUTES: { path: string; priority: number }[] = [
   { path: '/small-record/', priority: 0.8 },
   { path: '/casae/', priority: 0.8 },
   { path: '/letche/', priority: 0.8 },
+  { path: '/lessovik/', priority: 0.8 },
   { path: '/events/', priority: 0.8 },
   { path: '/links/', priority: 0.6 },
 ]

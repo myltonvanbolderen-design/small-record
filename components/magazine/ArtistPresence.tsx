@@ -2,11 +2,11 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { AnimatedSection } from '@/components/animation/AnimatedSection'
 import { SectionHeader } from '@/components/magazine/SectionHeader'
-import { EVENTS, PRESENCE } from '@/lib/presence'
+import { EVENTS, PRESENCE, type ArtistId } from '@/lib/presence'
 import { cn } from '@/lib/utils'
 
 interface ArtistPresenceProps {
-  artist: 'casae' | 'letche'
+  artist: ArtistId
   name: string
 }
 
@@ -32,9 +32,9 @@ export function ArtistPresence({ artist, name }: ArtistPresenceProps) {
         <ul
           className={cn(
             'grid',
-            entries.length === 4
-              ? 'grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-4 md:gap-4'
-              : 'grid-cols-3 gap-2 md:gap-4',
+            entries.length === 2 && 'grid-cols-2 gap-3 md:max-w-xl md:gap-4',
+            entries.length === 3 && 'grid-cols-3 gap-2 md:gap-4',
+            entries.length >= 4 && 'grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-4 md:gap-4',
           )}
         >
           {entries.map(({ eventId, photo }) => {
@@ -48,9 +48,9 @@ export function ArtistPresence({ artist, name }: ArtistPresenceProps) {
                       alt={photo.alt}
                       fill
                       sizes={
-                        entries.length === 4
-                          ? '(min-width: 896px) 212px, (min-width: 768px) 25vw, 50vw'
-                          : '(min-width: 896px) 280px, 33vw'
+                        entries.length === 3
+                          ? '(min-width: 896px) 280px, 33vw'
+                          : '(min-width: 768px) 280px, 50vw'
                       }
                       className={cn(
                         'object-cover transition-transform duration-700 group-hover:scale-[1.03]',

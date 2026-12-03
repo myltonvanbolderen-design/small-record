@@ -443,6 +443,30 @@ export default function SmallRecordPage() {
                   </div>
                 </Link>
               </div>
+              <div className="md:col-span-2">
+                <Link href="/lessovik" className="group relative block overflow-hidden">
+                  <div className="relative aspect-[3/4] w-full md:aspect-[2/1]">
+                    <Image
+                      src="/images/lessovik/cover.jpg"
+                      alt="Lessovik"
+                      fill
+                      className="object-cover object-[51%_center] transition-transform duration-700 group-hover:scale-[1.03] md:object-[center_45%]"
+                      sizes="(min-width: 1024px) 1024px, 100vw"
+                    />
+                    <div className="absolute bottom-6 left-6">
+                      <span className="font-condensed text-[0.5rem] uppercase tracking-[0.3em] text-terracotta-light">
+                        05
+                      </span>
+                      <p className="font-display text-[clamp(2rem,5vw,3rem)] font-bold leading-none">
+                        Lessovik
+                      </p>
+                      <p className="mt-2 font-body text-[0.85rem] text-blanc/70">
+                        House · Vinyl · CDJ
+                      </p>
+                    </div>
+                  </div>
+                </Link>
+              </div>
             </div>
           </div>
         </section>

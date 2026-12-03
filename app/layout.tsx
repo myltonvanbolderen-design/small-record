@@ -70,6 +70,11 @@ export default function RootLayout({
                   url: 'https://small-records.com/letche/',
                   sameAs: ['https://soundcloud.com/letchetony'],
                 },
+                {
+                  '@type': 'Person',
+                  name: 'Lessovik',
+                  url: 'https://small-records.com/lessovik/',
+                },
               ],
               sameAs: [
                 'https://www.instagram.com/smallmusics',

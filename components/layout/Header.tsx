@@ -11,7 +11,8 @@ const navItems = [
   { href: '/small-record', label: 'The Label', num: '02' },
   { href: '/casae', label: 'Casae', num: '03' },
   { href: '/letche', label: 'Letche', num: '04' },
-  { href: '/events', label: 'Events', num: '05' },
+  { href: '/lessovik', label: 'Lessovik', num: '05' },
+  { href: '/events', label: 'Events', num: '06' },
 ]
 
 export function Header() {
@@ -130,7 +131,7 @@ export function Header() {
                       <span className="font-condensed text-[0.7rem] tracking-[0.2em] text-terracotta-light">
                         {item.num}
                       </span>
-                      <span className="font-display text-[clamp(2rem,6vw,4.5rem)] font-bold leading-none tracking-tight">
+                      <span className="font-display text-[clamp(1.8rem,min(6vw,7svh),4.5rem)] font-bold leading-none tracking-tight">
                         {item.label}
                       </span>
                     </Link>

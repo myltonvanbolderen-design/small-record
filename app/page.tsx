@@ -211,6 +211,32 @@ export default function HomePage() {
                 </div>
               </Link>
             </div>
+
+            {/* Lessovik - full-width closer */}
+            <div className="md:col-span-12">
+              <Link href="/lessovik" className="group relative block overflow-hidden">
+                <div className="relative aspect-[4/5] w-full md:aspect-[21/9]">
+                  <Image
+                    src="/images/lessovik/cover.jpg"
+                    alt="Lessovik at the decks at Panic Room"
+                    fill
+                    className="object-cover object-[51%_center] transition-transform duration-1000 group-hover:scale-[1.03] md:object-[center_45%]"
+                    sizes="100vw"
+                  />
+                  <div className="absolute bottom-0 left-0 right-0 p-5 md:p-10">
+                    <span className="font-condensed text-[0.55rem] uppercase tracking-[0.4em] text-terracotta-light">
+                      05 · Artist
+                    </span>
+                    <h3 className="mt-2 font-display text-[clamp(3rem,8vw,5rem)] font-bold leading-[0.85]">
+                      Lessovik
+                    </h3>
+                    <p className="mt-3 font-body text-[0.95rem] text-blanc/70">
+                      House · Vinyl · CDJ
+                    </p>
+                  </div>
+                </div>
+              </Link>
+            </div>
           </div>
         </section>
 

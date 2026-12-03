@@ -1,5 +1,7 @@
 export type EventId = 'heures-troubles' | 'panic-room' | 'gambetta-club' | 'fete-de-la-musique'
 
+export type ArtistId = 'casae' | 'letche' | 'lessovik'
+
 export interface PresenceEvent {
   id: EventId
   name: string
@@ -46,7 +48,7 @@ export const EVENTS: Record<EventId, PresenceEvent> = {
 
 // To add a new event: add an entry to EVENTS above + an entry at the top of
 // the list of each artist who played, and add a matching `id` on the target section on /events/.
-export const PRESENCE: Record<'casae' | 'letche', PresenceEntry[]> = {
+export const PRESENCE: Record<ArtistId, PresenceEntry[]> = {
   casae: [
     {
       eventId: 'heures-troubles',
@@ -104,6 +106,24 @@ export const PRESENCE: Record<'casae' | 'letche', PresenceEntry[]> = {
         src: '/images/fete-musique/duo-sornettes.jpg',
         alt: 'Letché and Casæ at Sornettes',
         position: 'object-[35%_center]',
+      },
+    },
+  ],
+  lessovik: [
+    {
+      eventId: 'heures-troubles',
+      photo: {
+        src: '/images/lessovik/punk-paradise.jpg',
+        alt: 'Lessovik at the decks at Punk Paradise',
+        position: 'object-[50%_30%]',
+      },
+    },
+    {
+      eventId: 'panic-room',
+      photo: {
+        src: '/images/lessovik/with-letche.jpg',
+        alt: 'Lessovik with Letché behind the decks at Panic Room',
+        position: 'object-[12%_center]',
       },
     },
   ],
