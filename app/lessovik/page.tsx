@@ -94,6 +94,10 @@ export default function LessovikPage() {
                   time before they land.
                 </p>
               </div>
+              <p className="mt-12 max-w-3xl font-display text-[clamp(1.3rem,2.6vw,1.9rem)] font-bold leading-[1.35] text-blanc/90">
+                Lessovik joined the Small Records adventure and shares our vision
+                of music: eclectic, always.
+              </p>
             </AnimatedSection>
           </div>
         </section>
